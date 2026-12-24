@@ -1318,3 +1318,8 @@ h1{position:relative;margin:0;width:min(39.9vw,47.6vh);aspect-ratio:1.547}
  #panel.folio .bookFoot:has([data-do=continue]) .sbtn{font-size:11px;padding:.4em}
  #panel.folio .bookFoot button[data-do=continue]{font-size:13px;padding-inline:.6em;gap:.3em}
 }
+
+.launch .englishTitle{font:500 clamp(12px,1.85vh,21px)/1.35 Georgia,"Times New Roman",serif;text-transform:uppercase;letter-spacing:.17em;text-indent:.17em;color:#204439;text-shadow:0 0 8px #fff;margin-top:.8vh;white-space:nowrap}
+.launch .englishTitle+blockquote{margin-top:.65vh;margin-bottom:3vh}
+@media(max-height:550px){.launch .englishTitle{font-size:10px;margin:0}.launch .englishTitle+blockquote{margin:2px 0 6px}}
+@media(max-height:400px){.launch .englishTitle{display:none}}
