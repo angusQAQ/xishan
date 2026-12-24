@@ -20,7 +20,7 @@ const Play=(()=>{
   7:[[.138,.694,'row','過湘江','向下划槳三次，橫渡瀟水','S','↓',2.76]],
   8:[[.184,.594,'cut','斫榛莽','按節奏點擊三次，斫開叢莽','F','斫',2.64]],
   9:[[.052,.171,'climb','攀援','向下拖動，借力攀上岩台','S','↓',1.21]],
-  10:[[.413,.837,'zoom','尺寸千里','向下滾動滑鼠滾輪，拉遠視野','S','−',2.46]],
+  10:[[.413,.837,'zoom','尺寸千里','向下滾動滑鼠滾輪，拉遠視野','S','−',5.6]],
   11:[[.19,.42,'river','縈青繚白','在青山之間，點出白色河道','F','尋',.72]],
   12:[[.097,.723,'horizon','莫得其涯','向右環顧天際，尋找山與天的盡頭','D','→',3.52]],
   13:[[.198,.433,'pour','引觴滿酌','按住斟滿，入金色區後鬆手','F','傾',3],[.493,.648,'lift','頹然就醉','向上提杯，望向夕陽','W','↑',1.38]],
@@ -218,8 +218,17 @@ const Play=(()=>{
     const want=(held||t.done)&&!t.failed?1:0
     t.flow+=(want-t.flow)*(1-Math.exp(-dt*(want?19:26)))
    }
-   const maxSpeed=t.done&&search.has(t.type)||t.type==='horizon'||t.type==='canopy'?1/t.time:t.done?1.7:t.type==='zoom'?.47:t.type==='row'||t.type==='cut'?1.39/t.time:1.8/t.time
-   t.value=min(t.goal,t.value+rapid*maxSpeed)
+   if(t.type==='zoom'){
+    // Advance only as far as the narrated frame allows. Never accumulate
+    // hidden camera travel while waiting for the next line of the reading.
+    const span=t.to-t.from
+    const next=min(t.value+min(dt,.08)/t.time,t.value+(t.goal-t.value)*(-Math.expm1(-dt*13)))
+    const frame=Recital.limit(E.index,f0,t.from+span*next)
+    t.value=unit((frame-t.from)/span)
+   }else{
+    const maxSpeed=t.done&&search.has(t.type)||t.type==='horizon'||t.type==='canopy'?1/t.time:t.done?1.7:t.type==='row'||t.type==='cut'?1.39/t.time:1.8/t.time
+    t.value=min(t.goal,t.value+rapid*maxSpeed)
+   }
    if(t.value>=.999&&!t.failed&&(t.type!=='pour'||t.done)){
     if(!t.complete){Score.act('collect');$('gestureDone').hidden=false}
     t.complete+=dt
@@ -234,7 +243,7 @@ const Play=(()=>{
     for(let j=0;j<3;j++)marks[j].classList.toggle('lit',j<t.hits)
    }
   }
-  f0=f=Recital.limit(E.index,f0,f)
+  f0=f=t?.type==='zoom'?f:Recital.limit(E.index,f0,f)
   E.start=E.elapsed+dt-E.duration*f
  }
  function bind(){

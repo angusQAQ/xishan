@@ -727,9 +727,17 @@ const Staging=(()=>{
      break
     }
     case 10:{
-     const k=S(.01,.43,f),up=S(.414,.926,f)
+     // Orbit the valley instead of cutting across the vertical above it.
+     // Keep both original end frames and ease to rest at the input boundaries.
+     const k=S(.01,.413,f),up=S(.413,.837,f)
      const focusX=(high[0]+low[0])*.5
-     aim([6.41+11.54*k-35*up,2.19+9.84*k+35*up,-7.86-31.14*k-23*up],[focusX,-34.2-9.2*k+4*up,-57-9*k+3*up],52+11*up)
+     const target=[focusX,-34.2-9.2*k+4*up,-57-9*k+3*up]
+     const x0=17.95-focusX,x1=-17.05-focusX
+     const az=mix(Math.atan2(x0,27),Math.atan2(x1,1),up)
+     const radius=mix(hypot(x0,27),hypot(x1,1),up)
+     const eye=f<.413?[6.41+11.54*k,2.19+9.84*k,-7.86-31.14*k]:
+      [focusX+radius*sin(az),12.03+35*up,target[2]+radius*cos(az)]
+     aim(eye,target,52+11*up)
      if(f>.173&&f<.7){call('垤・如蟻堆',...high);call('穴・如蟻穴',...low)}
      if(f>.7)call('攢蹙累積',...high)
      break
