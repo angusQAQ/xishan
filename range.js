@@ -250,6 +250,7 @@ class Expedition {
    R.fellow={x,z,radius:.641}
   }
   walk.place(this.pos)
+  this.trail=[[this.pos.x,this.pos.z]];this.lookUntil=0;this.routeMemo=null
   const sparks=new T.BufferGeometry(),dust=[]
   for(let j=0;j<134;j++)dust.push(rand(-12,12),rand(-2,7),rand(-17,16))
   sparks.setAttribute('position',new T.Float32BufferAttribute(dust,3))
@@ -272,12 +273,15 @@ class Expedition {
     const grass=walk.grassy(p.x,p.z)
     const speed=(boat?1.57:hall&&p.z<5?2.15:run?4.51:2.47)*(grass?.865:1)
     if(this.guided){
-     const [x,z]=this.path[0]
-     if(!walk.clear(p.x,p.z,x,z))this.guide()
-     if(this.guided){
+     if(this.path.length&&!walk.clear(p.x,p.z,...this.path[0]))this.replan(true)
+     else if(!this.path.length&&t>=this.retryAt)this.replan(true)
+     if(this.path.length){
       const [ax,az]=this.path[0],yaw=Math.atan2(p.x-ax,p.z-az)
-      p.pitch+=(-.205-p.pitch)*min(1,dt*5.7)
-      p.yaw+=Math.atan2(sin(yaw-p.yaw),cos(yaw-p.yaw))*min(1,dt*8.6)
+      if(turn||look)this.lookUntil=t+1.3
+      if(t>=this.lookUntil){
+       p.pitch+=(-.205-p.pitch)*min(1,dt*5.7)
+       p.yaw+=Math.atan2(sin(yaw-p.yaw),cos(yaw-p.yaw))*min(1,dt*8.6)
+      }
       let left=speed*dt
       while(left>.0001&&this.path.length){
        const [u,v]=this.path[0],d=Math.hypot(p.x-u,p.z-v)
@@ -288,13 +292,29 @@ class Expedition {
        if(Math.hypot(p.x-u,p.z-v)<.002)this.path.shift()
        else break
       }
-      if(!this.path.length&&!walk.inRing(p.x,p.z))this.guide()
+      // A sliding contact may keep moving the feet without advancing.
+      if(!walk.inRing(p.x,p.z)){
+       const watch=this.watch
+       if(Math.hypot(p.x-watch.x,p.z-watch.z)>.24){
+        this.watch={x:p.x,z:p.z,time:t}
+        if(!this.path.includes(this.escapeEnd))this.escaping=false
+       }else if(t-watch.time>.55)this.replan(true)
+       if(!this.path.length&&t>=this.retryAt)this.replan(true)
+      }
      }
     }else if(fore||side){
      const ds=speed*dt/max(1,Math.hypot(fore,side))
      walk.move(p,(cos(p.yaw)*side-sin(p.yaw)*fore)*ds,-(sin(p.yaw)*side+cos(p.yaw)*fore)*ds)
     }
     const walkLen=Math.hypot(p.x-prevX,p.z-prevZ)
+    // Store the actual approach, including tight bends, for walking back out.
+    if(walkLen>.0001){
+     const a=this.trail.at(-1)
+     if(Math.hypot(p.x-a[0],p.z-a[1])>.17||!walk.clear(...a,p.x,p.z,false)){
+      this.trail.push([prevX,prevZ])
+      if(this.trail.length>180)this.trail.shift()
+     }
+    }
     const request=min(1,Math.hypot(fore,side))*speed*dt
     pressing=walkLen<.27*request?pressing+dt:0
     this.blocked=pressing>.36?walk.contact(p.x,p.z):0
@@ -365,7 +385,7 @@ class Expedition {
   this.marker=this.region.exit;this.guided=false;this.path=null
   this.pos.x=-1.29;this.pos.z=-9.87;this.pos.yaw=-Math.PI+.093;this.pos.pitch=-.172
   this.region.obstacles=this.region.obstacles.filter(o=>o[3]!==14)
-  this.region.walk.place(this.pos);this.routeMemo=null
+  this.region.walk.place(this.pos);this.routeMemo=null;this.trail=[[this.pos.x,this.pos.z]]
  }
  route(fresh=false){
   const R=this.region,p=this.pos,g=R.goal,cached=this.routeMemo
@@ -376,8 +396,55 @@ class Expedition {
   return points
  }
  guide(){
-  this.path=this.route(true)
-  this.guided=!!this.path?.length
+  this.guided=!this.region.walk.inRing(this.pos.x,this.pos.z)
+  this.lookUntil=0
+  if(this.guided)this.replan(!!this.blocked||this.region.walk.clearance(this.pos.x,this.pos.z)<.015)
+ }
+ replan(recover){
+  const {walk,goal:g,radius}=this.region,p=this.pos
+  this.watch={x:p.x,z:p.z,time:this.elapsed}
+  this.escapeEnd=null;this.routeMemo=null
+  this.path=[]
+  // Escape along a verified approach or step sideways into open space.
+  // Every segment is swept again because the companion may have moved.
+  const escape=()=>{
+   const back=[]
+   let x=p.x,z=p.z
+   for(let i=this.trail.length-1;i>=0;i--){
+    const [a,b]=this.trail[i]
+    if(!walk.clear(x,z,a,b))break
+    back.push([a,b]);x=a;z=b
+    if(Math.hypot(x-p.x,z-p.z)>.44&&walk.clearance(x,z)>.065)break
+   }
+   const exits=[]
+   if(back.length&&Math.hypot(x-p.x,z-p.z)>.16)exits.push(back)
+   const fan=[]
+   for(let i=0;i<24;i++){
+    const angle=i*Math.PI/12
+    for(const r of [.74,.36,.14,.055]){
+     const a=p.x+r*Math.cos(angle),b=p.z+r*Math.sin(angle)
+     if(walk.clear(p.x,p.z,a,b)&&walk.clearance(a,b)>.012){
+      fan.push({a,b,room:walk.clearance(a,b),i});break
+     }
+    }
+   }
+   fan.sort((a,b)=>b.room-a.room)
+   const chosen=[]
+   for(const v of fan){
+    if(chosen.some(i=>Math.cos((i-v.i)*Math.PI/12)>.7))continue
+    exits.push([[v.a,v.b]]);chosen.push(v.i)
+    if(chosen.length===3)break
+   }
+   for(const steps of exits){
+    const end=steps.at(-1),route=walk.plan(...end,g.x,g.z,radius-.075)
+    if(route){this.escapeEnd=end;this.path=steps.concat(route);return}
+   }
+  }
+  if(recover)escape()
+  if(!this.path.length)this.path=this.route(true)||[]
+  if(!recover&&!this.path.length)escape()
+  this.escaping=!!this.escapeEnd||!this.path.length
+  this.retryAt=this.elapsed+(this.path.length?0:.65)
  }
  shoot(){this.mode='film';this.aftermath=false;this.preheated=null;this.progress=0;this.start=this.elapsed;this.guided=false;this.path=null;this.duration=Staging.duration[this.index]}
 }

@@ -192,7 +192,7 @@ const Game=(()=>{
   Score.start()
   if(E.within)return
   if(E.guided){E.guided=false;E.path=null;dirty=true;return}
-  E.guide();dirty=true;placeHUD(true)
+  clearInput();E.guide();dirty=true;placeHUD(true)
  }
  function crossed(){
   if(!E.within){triggerArmed=true;return}
@@ -306,13 +306,15 @@ const Game=(()=>{
  function placeHUD(force=false){
   if(marks||!E)return
   const W=innerWidth,H=innerHeight,g=E.goal,p=E.pos,R=E.region
-  const status=E.guided?'moving':E.within?'ready':E.blocked?'wall'+E.blocked:'far'
+  const escaping=E.guided&&E.escaping
+  const status=escaping?'escaping':E.guided?'moving':E.within?'ready':E.blocked?'wall'+E.blocked:'far'
   if(goStatus!==status||force){
    goStatus=status
-   $('go').className='action '+status
+   $('go').className='action '+(escaping?'moving':status)
    $('go').innerHTML=(!touch&&!E.within?'<kbd>G</kbd>':'')+(E.guided?'停止引路':E.within?'已抵達':'自動引路')+icon(E.guided?'exit':E.within?'play':'guide')
-   $('trailNotice').hidden=!E.blocked
-   if(E.blocked)$('trailNotice').textContent=walkAdvice(R,E.blocked)
+   $('trailNotice').hidden=!escaping&&!E.blocked
+   if(escaping)$('trailNotice').textContent='正在繞開障礙，前往黃圈'
+   else if(E.blocked)$('trailNotice').textContent=walkAdvice(R,E.blocked)
    $('go').hidden=E.within
   }
   const P=$('waypoint'),deg=atan2(p.x-g.x,p.z-g.z)-p.yaw
@@ -531,9 +533,10 @@ const Game=(()=>{
   if(/^(Key[WASD]|Arrow|Shift)/.test(key)){
    e.preventDefault()
    if(!keys.size)last=max(last,performance.now()-8)
+   if(E.guided&&e.repeat)return
    keys.add(key)
    if(!e.repeat&&!touch&&!freeCursor&&!document.pointerLockElement&&!key.startsWith('Arrow'))lockSight()
-   if(!key.startsWith('Shift')){E.guided=false;if($('wordHint').innerHTML)clearWord()}
+   if(/^Key[WASD]$/.test(key)){E.guided=false;if($('wordHint').innerHTML)clearWord()}
    dirty=true
   }
  })
@@ -586,7 +589,7 @@ const Game=(()=>{
   lastPointer=performance.now()
   if(lastPointer-last>180&&!keys.size&&!E.guided)last=lastPointer-8
   relativeX-=dx*rate;relativeY-=dy*rate
-  if(E.guided){E.guided=false;E.path=null}
+  if(E.guided)E.lookUntil=E.elapsed+1.3
   dirty=true
  }
  function input(){
