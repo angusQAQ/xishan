@@ -443,8 +443,35 @@ class Expedition {
   if(recover)escape()
   if(!this.path.length)this.path=this.route(true)||[]
   if(!recover&&!this.path.length)escape()
+  if(!this.path.length&&this.region.fellow&&!this.trailMate.aside){
+   // When the companion alone closes a narrow pass, find a place for him
+   // to stand clear of the entire route. Never walk through his capsule.
+   const route=walk.plan(p.x,p.z,g.x,g.z,radius-.075,false)
+   if(route)this.makeRoom(route)
+  }
   this.escaping=!!this.escapeEnd||!this.path.length
   this.retryAt=this.elapsed+(this.path.length?0:.65)
+ }
+ makeRoom(route){
+  const {walk,fellow:m}=this.region,p=this.pos
+  const distance=(x,z,a,b,c,d)=>{
+   const u=c-a,v=d-b
+   const t=Math.min(1,Math.max(0,((x-a)*u+(z-b)*v)/(u*u+v*v||1)))
+   return Math.hypot(x-a-t*u,z-b-t*v)
+  }
+  const line=[[p.x,p.z],...route]
+  for(const r of [.32,.62,.93,1.3,1.8,2.4]){
+   for(let i=0;i<32;i++){
+    const a=Math.atan2(m.z-p.z,m.x-p.x)+i*Math.PI/16
+    const x=m.x+r*Math.cos(a),z=m.z+r*Math.sin(a)
+    if(distance(p.x,p.z,m.x,m.z,x,z)<m.radius-.00001)continue
+    if(!walk.clear(m.x,m.z,x,z,false)||walk.clearance(x,z,false)<.04)continue
+    if(route.some(([u,v],j)=>distance(x,z,...line[j],u,v)<m.radius+.08))continue
+    this.trailMate.aside={x,z,steps:0}
+    this.retryAt=this.elapsed+r/1.25+.08
+    return
+   }
+  }
  }
  shoot(){this.mode='film';this.aftermath=false;this.preheated=null;this.progress=0;this.start=this.elapsed;this.guided=false;this.path=null;this.duration=Staging.duration[this.index]}
 }

@@ -447,7 +447,7 @@ const Staging=(()=>{
    if(i<3){
     const journey=E.trailMate,total=R.track.length
     const reach=hypot(start.x-g.x,start.z-g.z)-R.radius
-    if(i&&dt>0&&!movie){
+    if(i&&dt>0&&!movie&&!journey.aside){
      const target=S(.012,1,1-(E.distance-R.radius)/max(1,reach))
      // Only the furthest point on the route can send the friend ahead.
      // Looking back or exploring a side path never runs his stride backwards.
@@ -465,6 +465,19 @@ const Staging=(()=>{
     const u=movie?1:journey.progress
     const stroll=movie&&i===1?S(0,.591,f):0
     let [x,z]=stroll?R.outro.at(R.outro.length*stroll):R.track.at(u*total)
+    const aside=!movie&&journey.aside
+    if(aside){
+     const m=R.fellow,dx=aside.x-m.x,dz=aside.z-m.z
+     const d=hypot(dx,dz),step=min(d,dt*1.25)
+     x=m.x;z=m.z;journey.speed=0
+     if(d>.0001&&step>0){
+      const a=x+dx*step/d,b=z+dz*step/d
+      const t=max(0,min(1,((E.pos.x-x)*dx+(E.pos.z-z)*dz)/(d*step)))
+      if(hypot(E.pos.x-x-(a-x)*t,E.pos.z-z-(b-z)*t)>=m.radius-.00001){
+       x=a;z=b;aside.steps+=step;journey.speed=step/dt
+      }
+     }
+    }
     if(!movie){R.fellow.x=x;R.fellow.z=z}
     const motion=movie?(i===1?S(0,.132,f)*(1-S(.468,.59,f)):0):S(0,.886,journey.speed)
     const transition=movie&&i===1?(f<.13?{clip:'walk_start',at:f/.13,weight:1-S(.01,.13,f)}:f>.477&&f<.59?{clip:'walk_stop',at:(f-.477)/.113,weight:sin(PI*(f-.477)/.113)*.56}:null):null
@@ -473,8 +486,9 @@ const Staging=(()=>{
     const target=i===1?R.outro.angle(0):i===2?-1.966:heading
     const t0=i===1?.82:.74
     friend.rotation.y=heading+Math.atan2(sin(target-heading),cos(target-heading))*S(t0,1,u)
+    if(aside)friend.rotation.y=Math.atan2(x-E.pos.x,z-E.pos.z)
     let feet=i===1?'walk_stroll_01':i===2?'walk_slow_01':'walk_neutral'
-    friend.userData.update(t,motion,{stride:(u*total+(R.outro?.length||0)*stroll)*PI*2/Tailor.actions[feet].travel[2],gait:feet,transition,clip:'idle_look_around_01',turn:-.052,nod:.04,floor:R.foot})
+    friend.userData.update(t,motion,{stride:(u*total+(aside?.steps||0)+(R.outro?.length||0)*stroll)*PI*2/Tailor.actions[feet].travel[2],gait:feet,transition,clip:'idle_look_around_01',turn:-.052,nod:.04,floor:R.foot})
     friend.visible=true
     if(i===0&&movie)friend.visible=false
    }
