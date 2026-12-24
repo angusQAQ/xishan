@@ -1323,3 +1323,11 @@ h1{position:relative;margin:0;width:min(39.9vw,47.6vh);aspect-ratio:1.547}
 .launch .englishTitle+blockquote{margin-top:.65vh;margin-bottom:3vh}
 @media(max-height:550px){.launch .englishTitle{font-size:10px;margin:0}.launch .englishTitle+blockquote{margin:2px 0 6px}}
 @media(max-height:400px){.launch .englishTitle{display:none}}
+#home .creatorCredit{
+ position:absolute;top:max(env(safe-area-inset-top),clamp(16px,3.94vh,52px));left:max(env(safe-area-inset-left),3.3vw);
+ margin:0;color:#183c31;font:600 clamp(14px,1.12vw,19px)/46px var(--serif);
+ letter-spacing:.07em;text-shadow:0 1px 4px #fff,0 0 13px #fff;pointer-events:none
+}
+@media(max-width:700px),(max-height:550px){
+ #home .creatorCredit{top:max(env(safe-area-inset-top),12px);left:max(env(safe-area-inset-left),14px);font-size:clamp(12px,3.3vw,14px);line-height:38px;letter-spacing:.025em}
+}

@@ -6,13 +6,17 @@
 https://pixabay.com/service/license-summary/
 https://pixabay.com/service/terms/
 
+Board Game Pieces　／　freesound_community
+https://pixabay.com/sound-effects/film-special-effects-board-game-pieces-59039/
+用於　click
+
 UI Click Wooden　／　Chisper
 https://pixabay.com/sound-effects/film-special-effects-ui-click-wooden-634791/
-用於　click、collect
+用於　collect
 
 cup on table　／　freesound_community
 https://pixabay.com/sound-effects/household-cup-on-table-91925/
-用於　click、pack
+用於　pack
 
 UI Wood Reward　／　freesound_gamestudio
 https://pixabay.com/sound-effects/film-special-effects-ui-wood-reward-398837/
