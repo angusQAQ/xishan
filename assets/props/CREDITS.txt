@@ -1,0 +1,7 @@
+Silver cup and ewer are independently modelled after the Cleveland Museum of Art collections:
+https://www.clevelandart.org/art/1951.396
+https://www.clevelandart.org/art/2005.57
+CC0 1k environment probe and wood albedo/normal maps from Poly Haven:
+https://polyhaven.com/a/forest_slope
+https://polyhaven.com/a/lacquered_cherry_wood
+Yuji Syuku, character subset (see OFL.txt).

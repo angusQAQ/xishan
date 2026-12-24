@@ -1,0 +1,17 @@
+人物與衣料
+
+Microsoft Rocketbox • MIT
+Copyright (c) 2020 Microsoft
+https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9
+See the accompanying LICENSE.txt for the full licence.
+
+柳宗元  liu.glb  •  其徒  friend.glb
+本次按提供的兩個 GLB 原模型分別減面，保留原有 UV、色彩、法線、粗糙度和金屬度資料。原始紋理已製成適合即時遊戲使用的尺寸。
+每位人物使用 61 個骨架節點，包括手指、前臂旋轉、足尖及袍襬輔助節點。兩個 GLB 均附站立、行走、跑步、坐下、席地休息、躺下、起身和舉杯八段獨立動作。遊戲內的坡面踏步和道具互動另按場景即時計算。
+船上僕人沿用原有獨立模型，頭部與手掌、臉部及手部貼圖及部分衣物權重參考 Microsoft Rocketbox。人物動作均參考其 FBX 動作取樣，另按劇情處理重心、手足位置與姿勢過渡。該部分按 MIT 條款授權，詳見 LICENSE.txt。
+模型簡化工具 meshoptimizer 1.3.0 (MIT) https://github.com/zeux/meshoptimizer
+
+CC0 base textures • https://polyhaven.com/license
+https://polyhaven.com/a/rough_linen
+https://polyhaven.com/a/quatrefoil_jacquard_fabric
+https://polyhaven.com/a/brown_leather

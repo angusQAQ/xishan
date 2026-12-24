@@ -1,0 +1,41 @@
+地形與光照
+
+永州零陵一帶的空中鏡頭使用現代地理數據。取樣後旋轉地圖、壓縮水平距離、
+誇大高差、平滑河岸並補上林地。山麓、遠山及水色為教學演繹。
+現代地形及河道資料無法還原唐代的精確樣貌。
+
+Global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey.
+Terrain Tiles on AWS, Mapzen / Tilezen (Terrarium, zoom level 12)
+https://registry.opendata.aws/terrain-tiles/
+https://github.com/tilezen/joerd/blob/master/docs/attribution.md
+
+© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021)
+processed by ESA WorldCover consortium.
+ESA WorldCover 10 m 2021 v200, tile N24E111, water and tree cover adapted.
+https://doi.org/10.5281/zenodo.7254221
+CC BY 4.0 • https://creativecommons.org/licenses/by/4.0/
+
+3D scans, materials and light probes courtesy of Poly Haven • CC0.
+https://polyhaven.com/license
+Each asset page is located at https://polyhaven.com/a/ followed by its name.
+
+Ground scans
+forest_floor, forest_leaves_02, brown_mud_rocks_01, ganges_river_pebbles,
+mossy_rock, rock_face_04, rocky_terrain_02
+
+Rock outcrops, west ridge and river bank at reduced geometric detail
+rock_face_02, namaqualand_cliff_02, boulder_01, coastal_cliff_01
+
+Vegetation, trees, wood, stone
+pine_roots, dead_tree_trunk_02, tree_small_02, island_tree_01, rock_moss_set_01,
+grass_medium_01, grass_medium_02, fern_02, shrub_02, shrub_03, shrub_sorrel_01
+
+Sky panoramas
+qwantani_mid_morning_puresky, qwantani_noon_puresky, qwantani_afternoon_puresky,
+qwantani_late_afternoon_puresky, qwantani_sunset_puresky, qwantani_dusk_1_puresky,
+qwantani_dusk_2_puresky, qwantani_night_puresky.
+
+These panoramas supply the sky at different solar elevations. The Qwantani
+landscape is not used as the geographical location of the narrative.
+The main menu, distant scenery, foliage artwork and the scholar's face and
+brocade artwork are original AI-assisted illustrative assets.

@@ -1,0 +1,11 @@
+法華西亭與渡舟
+柳宗元《始得西山宴遊記》與教育局註15–18。西亭取自《永州法華寺新作西亭記》所述高敞視野。
+唐代木構參考 UNESCO 世界遺產「五臺山」條目關於佛光寺東大殿的說明
+https://whc.unesco.org/en/list/1279/
+柱網、斗栱、屋面、寶相花飾及舟具為教學想像。文中並無舟型記載。
+
+Textures licensed CC0 via Poly Haven. Diffuse + OpenGL normals.
+https://polyhaven.com/a/rough_wood — spar.jpg, spar_n.jpg
+https://polyhaven.com/a/weathered_brown_planks — deck.jpg, deck_n.jpg
+https://polyhaven.com/a/bamboo_wall — reed.jpg, reed_n.jpg
+https://polyhaven.com/license

@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-HK">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f4ed">
+<link rel="icon" href="data:,">
+<title>寫實人物原畫 · 始得西山宴遊記</title>
+<style>
+*{box-sizing:border-box}body{--ink:#203f38;--sub:#526965;--line:#c7d0c7;--jade:#153f36;--font:'Noto Serif CJK HK','Songti TC','PMingLiU',serif;background:#f5f4ed;color:var(--ink);margin:0;font:16px/1.72 'Noto Sans CJK HK','PingFang TC','Microsoft JhengHei',sans-serif}
+button,a{cursor:pointer;font:inherit;color:inherit;border:none;background:none;text-decoration:none;padding:0;transition:.22s color,.22s background,.22s transform,.22s box-shadow;touch-action:manipulation}
+:focus-visible{outline:3px solid #bc621c;outline-offset:4px}
+svg{width:21px;height:21px;fill:none;stroke-width:1.65;stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;flex:none}
+header,nav,.pill,.brand,footer,.pair,.hero,header div,.round{display:flex;align-items:center}
+header,main,footer{width:min(1160px,90vw);margin:auto}
+header{border-bottom:1px solid var(--line);justify-content:space-between;padding:18px 0}
+.brand{font:600 21px/1.3 var(--font);letter-spacing:.1em;gap:15px}
+.brand svg{width:35px;height:35px}
+nav,.pair{gap:12px}
+header nav a:first-child{margin-right:20px;font-size:15px}
+header nav a:first-child:hover{color:#ad4029}
+.pill,.round{gap:10px;white-space:nowrap;height:46px;padding:0 23px;justify-content:center;border:1px solid #94aba0;border-radius:99px;font-size:15px;letter-spacing:.045em}
+.round{width:46px;padding:0;background:#f5f4ede3;backdrop-filter:blur(8px);border-color:#fff7}
+.pill:hover,.round:hover{background:#e1e6dd;transform:translateY(-2px)}
+.primary,.pair button[aria-pressed=true]{background:var(--jade);color:white;border-color:var(--jade)}
+.primary:hover{background:#285a4d;box-shadow:0 6px 17px #29493f1f}
+main{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,98px);padding:clamp(20px,4vh,56px) 0;align-items:center}
+.hero{position:relative;border-radius:19px;overflow:hidden;justify-content:center;isolation:isolate;background:#c9c9c9;min-height:540px;height:min(76vh,780px)}
+#portrait{width:100%;height:100%;position:absolute;object-fit:contain;cursor:zoom-in;touch-action:pan-y}
+#zoom{position:absolute;top:17px;right:17px}
+#view{position:absolute;top:17px;left:18px;font-size:14px;color:#304837;letter-spacing:.1em;background:#fffdf09f;border:1px solid #fff5;padding:5px 13px;border-radius:99px}
+#prev,#next{position:absolute;bottom:17px}#prev{left:18px}#next{right:18px}
+#prev svg{transform:rotate(180deg)}
+.info{max-width:505px}
+.kicker{font-size:13px;letter-spacing:.19em;color:#65786b}
+.kicker i{display:inline-block;margin-right:13px;width:37px;height:1px;vertical-align:middle;background:#829687}
+.pair{margin-top:24px;display:inline-flex;padding:4px;background:#e6e9e0;border-radius:99px;gap:0}
+.pair button{padding:8px 21px;border-radius:99px;font-weight:500;letter-spacing:.06em;font-size:15px}
+h1{margin:18px 0 8px;font:600 clamp(38px,4.8vw,64px)/1.35 var(--font);letter-spacing:.075em}
+p{color:var(--sub);margin:0;line-height:1.8}
+#design{min-height:3.6em}
+#angles{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin:23px 0}
+#angles button{position:relative;font-size:14px;color:var(--sub)}
+#angles img{width:100%;max-height:clamp(92px,15vh,168px);object-fit:contain;aspect-ratio:.71;background:#cbcbcb;display:block;border-radius:10px;margin:0 0 7px;transition:.25s}
+#angles button:hover img{transform:translateY(-3px)}
+#angles button[aria-pressed=true]{font-weight:600;color:var(--ink)}
+#angles button[aria-pressed=true] img{outline:2px solid var(--jade);outline-offset:3px}
+#save{padding-top:21px;border-top:1px solid var(--line)}
+#save a{flex:1;height:50px}
+#hint{font-size:13px;margin:15px 0 0;letter-spacing:.025em}
+footer{justify-content:space-between;gap:30px;border-top:1px solid var(--line);font-size:13px;color:var(--sub);padding:17px 0 25px}
+footer a{white-space:nowrap;text-decoration:underline;text-underline-offset:5px}
+dialog{padding:0;border:0;width:100vw;max-width:none;height:100dvh;max-height:none;background:#14191ae8;text-align:center;overflow:auto;overscroll-behavior:contain}
+dialog img{display:block;margin:auto;cursor:zoom-out;max-width:none}
+dialog button{position:fixed;right:25px;top:20px;color:var(--ink)}
+:has(dialog[open]) body{overflow:hidden}
+@media (max-width:960px){main{gap:32px;grid-template-columns:.92fr 1fr}.hero{height:66vh;min-height:480px}#angles{gap:10px}#angles img{max-height:132px}.pill{padding:0 13px}#save a{font-size:14px}#save{gap:7px}}
+@media (max-width:750px){
+header,main,footer{width:min(100% - 32px,540px)}header{padding:13px 0}.brand{gap:9px;font-size:17px}.brand svg{width:26px;height:26px}header nav a:first-child,header .pill span,.kicker,#design{display:none}
+header .pill{height:38px;font-size:13px;gap:5px;padding:0 13px}
+main{display:flex;flex-direction:column;gap:17px;padding:16px 0 25px}.info{display:contents}
+.hero{width:100%;min-height:0;height:clamp(300px,47svh,576px);border-radius:15px}
+#prev,#next{bottom:12px}#prev{left:12px}#next{right:12px}#view{left:12px;top:12px}#zoom{top:12px;right:12px}
+.pair{order:-1;width:100%;margin:0}.pair button{flex:1;padding:7px;font-weight:500}
+h1{display:none}
+#angles{gap:10px;width:100%;margin:1px 0 -6px}#angles img{max-height:123px}#save{width:100%;padding:12px 0 0}
+#hint{margin:0}footer{align-items:flex-start;flex-direction:column;gap:10px}
+}
+@media (max-width:372px){header .brand svg{display:none}#save a{font-size:13px;padding:0 7px;gap:5px}.round{height:40px;width:40px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<body>
+<svg style="display:none"><symbol id="down" viewBox="0 0 24 24"><path d="M12 4v12m-5-5 5 5 5-5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></symbol><symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol></svg>
+<header>
+<a class="brand"><svg viewBox="0 0 38 38"><circle cx="19" cy="19" r="17"/><path d="M3 22 12 12 22 25M15 16l6-9 14 17M13 27q8-2 16 0M11 31h12"/><circle cx="27" cy="10" r="2" fill="#b63e23" stroke="none"/></svg>始得西山宴遊記</a>
+<span class="kicker">寫實人物原畫</span>
+</header>
+<main>
+<div class="hero">
+<img id="portrait" alt="" draggable="false">
+<span id="view" aria-live="polite"></span>
+<button class="round" id="zoom" aria-label="查看原圖"><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5M4 4l5 5m6 6 5 5M20 4l-5 5M4 20l5-5"/></svg></button>
+<button class="round" id="prev" aria-label="上一個角度"><svg><use href="#arrow"/></svg></button>
+<button class="round" id="next" aria-label="下一個角度"><svg><use href="#arrow"/></svg></button>
+</div>
+<div class="info">
+<div class="kicker"><i></i>寫實人物原畫　／　混元 3D</div>
+<div class="pair" aria-label="人物"><button>柳宗元</button><button>同遊者</button><button>僕人</button></div>
+<h1></h1>
+<p id="design"></p>
+<div id="angles" aria-label="切換視角"></div>
+<nav id="save">
+<a id="one" class="pill" download><svg><use href="#down"/></svg>下載此圖</a>
+<a id="set" class="pill primary" download><svg><use href="#down"/></svg>另存正面</a>
+</nav>
+<p id="hint">1024 × 1536　·　全身四視圖及面容特寫<br>建模時按鼻尖朝向配對左右側面。特寫供核對五官和衣領細節，請與全身圖分開使用。</p>
+</div>
+</main>
+<footer><span>以 Image 重新創作的想像造型。不同視角的衣褶和腰帶細節略有差異，請以正面為準。</span><a href="使用說明.txt" target="_blank">建模說明 ↗</a></footer>
+<dialog aria-label="原尺寸檢視"><img alt=""><button class="round" aria-label="關閉"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button></dialog>
+<script>
+const $=s=>document.querySelector(s),roles=[...document.querySelectorAll('.pair button')]
+const who=[
+ ['Liu_Zongyuan','柳宗元','「自余為僇人，居是州，恒惴慄。」以深青衣袍、素色內領和山紋衣緣，描繪貶居永州的文人。'],
+ ['Companion','同遊者','「日與其徒上高山，入深林。」青灰圓領衣，束帶綁腿，便於隨柳宗元穿林、登山、尋幽。'],
+ ['Attendant','僕人','「遂命僕過湘江。」赭褐短衣，袖口挽起，腰繫布帶，方便在江上划船和上岸闢路。']
+]
+const angles=[['front','正面'],['left','向左'],['back','背面'],['right','向右'],['portrait','特寫']]
+const img=$('#portrait'),dlg=$('dialog')
+let person=0,d=0
+const choices=angles.map(([id,name],k)=>{
+ let button=document.createElement('button')
+ button.innerHTML='<img alt="">'+name
+ button.onclick=()=>angle(k);$('#angles').append(button);return button
+})
+function angle(i){
+ d=(i+angles.length)%angles.length
+ choices.forEach((b,k)=>b.setAttribute('aria-pressed',k===d))
+ const [key,title]=who[person],[id,name]=angles[d]
+ img.alt=title+'　'+name
+ const swatch=[['bfbabb c7c2c2 ccc7c7','cac5c8 d0cbce d3d0d2','c7c2c3 ccc7c8 d0cbcb','c9c5c6 cfcbcb cfcacb'],['c6c3c5 cccacb cdccce','cecccd d1ced0 d5d3d6','cac7ca cecccf d2cfd3','cccacd cfcdd0 d0ced2'],['bebcbd c7c5c5 cac8ca','c2c0c2 cdcacb cac8cc','c3c0c3 cbc8ca cbc8cb','c7c4c7 cbc9cb ccc9cc']]
+ choices.forEach((b,k)=>b.firstChild.style.background=k<4?'linear-gradient(#'+swatch[person][k].split(' ').join(',#')+')':'#cbc8cb')
+ $('.hero').style.background=choices[d].firstChild.style.background
+ img.src=$('#one').href=choices[d].firstChild.getAttribute('src')
+ $('#one').download=key+'_'+id+'.png'
+ $('#view').textContent=name
+ if(dlg.open)focusImage()
+}
+function role(i){
+ person=i
+ roles.forEach((b,k)=>b.setAttribute('aria-pressed',i===k))
+ let [key,title,desc]=who[i]
+ $('h1').textContent=title;$('#design').textContent=desc
+ $('#set').href=key+'/front.png';$('#set').download=key+'_front.png'
+ choices.forEach((b,k)=>{b.firstChild.src=k<4?key+'/'+angles[k][0]+'.png':'Portraits/'+key+'.png'})
+ angle(d)
+}
+roles.forEach((b,i)=>b.onclick=()=>role(i))
+$('#prev').onclick=()=>angle(d-1);$('#next').onclick=()=>angle(d+1)
+function focusImage(){
+ const large=$('dialog img')
+ large.src=img.src;large.alt=img.alt
+ large.onload=()=>{dlg.scrollLeft=(large.width-dlg.clientWidth)/2;dlg.scrollTop=0}
+}
+$('#zoom').onclick=()=>{dlg.showModal();focusImage()}
+dlg.onclick=()=>dlg.close()
+document.onkeydown=e=>{
+ if(e.key==='ArrowLeft')angle(d-1)
+ if(e.key==='ArrowRight')angle(d+1)
+}
+let start=0,swipe=false
+img.onpointerdown=e=>{start=e.clientX;swipe=false;img.setPointerCapture(e.pointerId)}
+img.onpointerup=e=>{if(Math.abs(start-e.clientX)>42){angle(d+Math.sign(start-e.clientX));swipe=true}}
+img.onclick=()=>{if(!swipe)$('#zoom').click()}
+role(Math.max(0,who.findIndex(w=>w[0]===location.hash.slice(1))))
+</script>
+</body></html>

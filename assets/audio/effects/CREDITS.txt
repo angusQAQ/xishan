@@ -1,0 +1,100 @@
+《始得西山宴遊記》　互動音效與環境聲
+
+以下錄音取自 Pixabay，按 Pixabay Content License 用於本遊戲。
+音效已按動作剪輯、濾波、變速、混合及調整音量，以 MP3 單聲道編碼。
+請勿把音效當作獨立素材再分發。
+https://pixabay.com/service/license-summary/
+https://pixabay.com/service/terms/
+
+UI Click Wooden　／　Chisper
+https://pixabay.com/sound-effects/film-special-effects-ui-click-wooden-634791/
+用於　click、collect
+
+cup on table　／　freesound_community
+https://pixabay.com/sound-effects/household-cup-on-table-91925/
+用於　click、pack
+
+UI Wood Reward　／　freesound_gamestudio
+https://pixabay.com/sound-effects/film-special-effects-ui-wood-reward-398837/
+用於　collect
+
+Turn a Page　／　CreatorsHome
+https://pixabay.com/sound-effects/film-special-effects-turn-a-page-336933/
+用於　page
+
+heavy cloth rustle　／　freesound_community
+https://pixabay.com/sound-effects/film-special-effects-heavy-cloth-rustle-106346/
+用於　page、boards1、boards2、sit、sip、pack
+
+Walking on grass　／　Soumages
+https://pixabay.com/sound-effects/film-special-effects-walking-on-grass-363353/
+用於　grass1
+
+Walking on dirt　／　Soumages
+https://pixabay.com/sound-effects/film-special-effects-walking-on-dirt-363354/
+用於　grass1、grass2、earth1、earth2、rock1、rock2、ford1、ford2
+
+Walking through grass　／　freesound_community
+https://pixabay.com/sound-effects/film-special-effects-walking-through-grass-80308/
+用於　grass2、sweep
+
+concrete footsteps 1　／　freesound_community
+https://pixabay.com/sound-effects/film-special-effects-concrete-footsteps-1-6265/
+用於　earth1、earth2、rock1、rock2
+
+Footsteps on Wood　／　DRAGON-STUDIO
+https://pixabay.com/sound-effects/film-special-effects-footsteps-on-wood-397989/
+用於　boards1、boards2、sit、cut
+
+Walking In Water　／　Alex_Jauk
+https://pixabay.com/sound-effects/nature-walking-in-water-199418/
+用於　ford1、ford2、row
+
+Dry Grass Rustling　／　DRAGON-STUDIO
+https://pixabay.com/sound-effects/film-special-effects-dry-grass-rustling-478361/
+用於　sweep、sit、cut
+
+Pouring Wine　／　TanwerAman
+https://pixabay.com/sound-effects/film-special-effects-pouring-wine-268273/
+用於　pour
+
+Drink Sip and Swallow　／　freesound_community
+https://pixabay.com/sound-effects/people-drink-sip-and-swallow-6974/
+用於　sip
+
+075618_Water_Paddle_med_012.wav　／　freesound_community
+https://pixabay.com/sound-effects/film-special-effects-075618-water-paddle-med-012wav-83940/
+用於　row
+
+Chopping wood　／　freesound_community
+https://pixabay.com/sound-effects/film-special-effects-chopping-wood-96709/
+用於　cut
+
+Bag_leather　／　freesound_community
+https://pixabay.com/sound-effects/film-special-effects-bag-leather-67945/
+用於　pack
+
+Underlining Stroke on Paper　／　freesound_community
+https://pixabay.com/sound-effects/film-special-effects-underlining-stroke-on-paper-45072/
+用於　write
+
+山林、溪流與風聲
+
+取材自以下 Pixabay 錄音，與上列互動音效適用相同授權。以錄音片段混合、剪輯並交疊銜接，重現不同地形聽感。
+林鳥叫聲選自 PeterLin07 在台灣陽明山的錄音。山水環境聲用作教學演繹，並非永州現場紀錄。
+
+Forest wind and birds　／　freesound_community
+https://pixabay.com/sound-effects/nature-forest-wind-and-birds-6881/
+用於　forest、wind
+
+BirdsTweet_Wind_Taiwan_YangMingMt_Afternoon_Zoomf8n+XHY-6　／　PeterLin07
+https://pixabay.com/sound-effects/nature-birdstweet-wind-taiwan-yangmingmt-afternoon-zoomf8nxhy-6-411477/
+用於　forest、bird
+
+Creek Trickling Calmly　／　DRAGON-STUDIO
+https://pixabay.com/sound-effects/nature-creek-trickling-calmly-478387/
+用於　stream
+
+Mountain Wind　／　CreatorsHome
+https://pixabay.com/sound-effects/nature-mountain-wind-371074/
+用於　wind
