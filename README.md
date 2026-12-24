@@ -1,4 +1,4 @@
-**[立即遊玩《始得西山宴遊記》](https://angusqaq.github.io/xishan/)**
+**[立即遊玩 West Mountain Awakening《始得西山宴遊記》](https://west-mountain-awakening.surge.sh/)**　｜　[GitHub Pages 備用連結](https://angusqaq.github.io/xishan/)
 
 # 始得西山宴遊記
 
