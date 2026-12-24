@@ -1,10 +1,10 @@
+**[立即遊玩《始得西山宴遊記》](https://angusqaq.github.io/xishan/)**
+
 # 始得西山宴遊記
 
 以柳宗元的視角，從永州山林走到西山，再在燈下作記。兩章對應香港教育局底本的兩段，共十六站。適合高中中文課堂與個人研讀。
 
 ## 開啟遊戲
-
-[在 GitHub Pages 遊玩](https://angusqaq.github.io/xishan/)
 
 本機測試可在專案目錄執行 `python -m http.server 3000 --bind 127.0.0.1`，再打開 http://localhost:3000/ 。粵語誦讀由瀏覽器向香港教育局網站讀取，需連接互聯網。專案沒有收錄教育局的錄音檔。
 
