@@ -149,7 +149,7 @@ const Score=(()=>{
   if(t-lastButton<.052&&kind!=='page')return
   lastButton=t
   if(kind==='page')sampleAt('page',.27,rnd(.96,1.04))
-  else sampleAt('click',kind==='error'?.3:.23,({enter:.91,close:.78,error:.55})[kind]||1)
+  else sampleAt('click',kind==='error'?.27:.26,({enter:.97,close:.91,error:.75})[kind]||1)
  }
  function update(E,playing,paused){
   if(!ctx||!enabled)return
